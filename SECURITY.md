@@ -10,23 +10,14 @@ Please report any potential security issues to `<open-horizon-security@lists.lfe
 
 ## CVE History
 
-- On November 1 2022, the OpenSSL community released [OpenSSL 3.0.7](https://www.openssl.org/news/openssl-3.0-notes.html) which detailed two vulnerability alerts; [CVE-2022-3786](https://www.openssl.org/news/vulnerabilities.html#CVE-2022-3786) and [CVE-2022-3602](https://www.openssl.org/news/vulnerabilities.html#CVE-2022-3602). Both high severity CVE alerts related to x.509 certificate verification buffer overruns.
-  - Open Horizon is not affected by these CVE security alerts
-    - Open Horizon uses TLS encryption in the anax / exchange / css / vault / SDO components via the **Go** [crypto/tls](https://pkg.go.dev/crypto/tls) library.
-    - Several Open Horizon components use the OpenSSL 1.x command line utilities to generate x.509 certificates / keys within containers and for testing.
-    - Only the Open Horizon Exchange UBI9 based container includes the OpenSSL 3.0.x package to generate x.509 certificates. This usage is not affected by the CVE alerts resolved by OpenSSL 3.0.7
-    - In the abundance of caution, the Exchange UBI9 container with the recently released OpenSSL 3.0.7 package will be rebuilt.  That work is being tracked by [Exchange API Issue #650](https://github.com/open-horizon/exchange-api/issues/650)
-
 ### Exchange API dependency vulnerabilities remediated
 
-The [Exchange API](https://github.com/open-horizon/exchange-api) tracks third-party dependency vulnerabilities with [Dependabot](https://github.com/open-horizon/exchange-api/security/dependabot?q=is%3Aclosed). All 35 alerts closed to date were resolved by upgrading the affected library in `build.sbt`. None were dismissed. A dash means Dependabot did not report a patched version.
+**Closed in 2022**
 
-| Severity | Count |
-|----------|-------|
-| Critical | 2 |
-| High | 14 |
-| Medium | 11 |
-| Low | 8 |
+| Advisory | Severity | Package | Patched in | Closed | Summary |
+|----------|----------|---------|------------|--------|---------|
+| [CVE-2022-3786](https://www.openssl.org/news/vulnerabilities.html#CVE-2022-3786)| High | `OpenSSL 3.0.x` | 3.0.7 | 2022-1-11 | x.509 certificate verification buffer overruns |
+| [CVE-2022-3602](https://www.openssl.org/news/vulnerabilities.html#CVE-2022-3602)| High | `OpenSSL 3.0.x` | 3.0.7 | 2022-1-11 | x.509 certificate verification buffer overruns |
 
 **Closed in 2025**
 
@@ -72,17 +63,9 @@ The [Exchange API](https://github.com/open-horizon/exchange-api) tracks third-pa
 | [CVE-2026-89425](https://github.com/advisories/GHSA-7hhh-6rmp-j9qf) | High | `com.fasterxml.jackson.core:jackson-core` | 2.22.3 | 2026-10-19 | jackson-core: UTF8DataInputJsonParser._reportInvalidToken() missing maxErrorTokenLength limit -> unbounded StringBuilder growth (DoS) |
 | [CVE-2026-91776](https://github.com/advisories/GHSA-wv8q-qhhj-9h54) | High | `com.fasterxml.jackson.core:jackson-databind` | 2.22.3 | 2026-10-19 | jackson-databind retains every unknown raw type ID |
 | [CVE-2026-91777](https://github.com/advisories/GHSA-cxp5-3px4-pw24) | High | `com.fasterxml.jackson.core:jackson-databind` | 2.22.3 | 2026-10-19 | jackson-databind quadratic forward-reference completion |
+| [CVE-2026-114938](https://nvd.nist.gov/vuln/detail/cve-2026-114938) | High | `OpenJDK` | 21.0.13.0.3 | 2026-11-17 | memory corruption flaw in Java’s Base64 decoder (Java4Shell) |
 
 ### Anax dependency vulnerabilities remediated
-
-The [Anax](https://github.com/open-horizon/anax) agent tracks third-party Go module vulnerabilities with [Dependabot](https://github.com/open-horizon/anax/security/dependabot?q=is%3Aclosed). All 58 distinct advisories closed to date were resolved by upgrading the affected module in `go.mod`. None were dismissed. Advisories that Dependabot raised against more than one manifest are listed once, with the earliest closed date. Advisories with no CVE ID are listed by their GitHub advisory ID. A dash means Dependabot did not report a patched version.
-
-| Severity | Count |
-|----------|-------|
-| Critical | 8 |
-| High | 15 |
-| Medium | 30 |
-| Low | 5 |
 
 **Closed in 2022**
 
@@ -169,15 +152,6 @@ The [Anax](https://github.com/open-horizon/anax) agent tracks third-party Go mod
 
 ### Edge Sync Service dependency vulnerabilities remediated
 
-The [Edge Sync Service](https://github.com/open-horizon/edge-sync-service) tracks third-party Go module vulnerabilities with [Dependabot](https://github.com/open-horizon/edge-sync-service/security/dependabot?q=is%3Aclosed). All 27 advisories closed to date were resolved by upgrading the affected module in `go.mod`. None were dismissed.
-
-| Severity | Count |
-|----------|-------|
-| Critical | 8 |
-| High | 5 |
-| Medium | 14 |
-| Low | 0 |
-
 **Closed in 2025**
 
 | Advisory | Severity | Module | Patched in | Closed | Summary |
@@ -214,3 +188,14 @@ The [Edge Sync Service](https://github.com/open-horizon/edge-sync-service) track
 | [CVE-2026-46598](https://github.com/advisories/GHSA-9m57-25v3-79x9) | Medium | `golang.org/x/crypto` | 0.52.0 | 2026-09-17 | golang.org/x/crypto: Invoking pathological inputs can lead to client panic |
 | [CVE-2026-25680](https://github.com/advisories/GHSA-5cv4-jp36-h3mw) | Medium | `golang.org/x/net` | 0.55.0 | 2026-09-17 | Go Net HTML parser is vulnerable to denial of service |
 | [CVE-2026-63209](https://github.com/advisories/GHSA-259r-337f-4rfw) | High | `github.com/klauspost/compress` | 1.18.7 | 2026-10-23 | Compress/s2: Integer Overflow or Wraparound and Out-of-bounds Write in compress |
+
+
+### FDO-Support dependency vulnerabilities remediated
+
+**Closed in 2026**
+
+| Advisory | Severity | Module | Patched in | Closed | Summary |
+|----------|----------|--------|------------|--------|---------|
+| [CVE-2026-114938](https://nvd.nist.gov/vuln/detail/cve-2026-114938) | High | `OpenJDK` | 21.0.13.0.3 | 2026-11-17 | memory corruption flaw in Java’s Base64 decoder (Java4Shell) |
+
+
